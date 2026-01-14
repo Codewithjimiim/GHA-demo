@@ -1,21 +1,10 @@
-name: Hello World
+name: GitHub Action Demo
 on: push
 jobs:
-  build:
+  action-demo:
     runs-on: ubuntu-latest
     steps:
-      - name: Hello Step
-        run: echo "Welcome to GHA"
-  test:
-      runs-on: ubuntu-latest
-      needs: build # waits for the build to finish to start this job
-      steps:
-        - name: Test Phase
-          run: echo "Testing in progress"
-  deploy:
-      runs-on: ubuntu-latest
-      needs: test # waits for the test to finish to start this job
-      steps:
-        - name: Deploy the app
-          run: echo "Deploying in app"
-        
+      - name: Checkout the Code
+        uses: actions/checkout@v4
+      - name: Print index.html file
+        run: cat index.html
