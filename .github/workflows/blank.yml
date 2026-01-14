@@ -1,8 +1,21 @@
 name: Hello World
 on: workflow_dispatch
 jobs:
-  hello:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Hello Step
         run: echo "Welcome to GHA"
+  test:
+      runs-on: ubuntu-latest
+      needs: build # waits for the build to finish to start this job
+      steps:
+        - name: Test Phase
+          run: echo "Testing in progress"
+  deploy:
+      runs-on: ubuntu-latest
+      needs: test # waits for the test to finish to start this job
+      steps:
+        - name: Deploy the app
+          run: echo "Deploying in app"
+        
